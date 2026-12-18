@@ -503,7 +503,11 @@ def load_all_data():
     ) if col_tensao_val else pd.DataFrame(columns=['ID_Barra', 'Nome_Barra', 'Min_Tensao'])
 
     # Ordenação customizada: Todos -> RS -> SC -> PR
-    areas_unicas = [a for a in df_circuitos[col_area_nome].unique().tolist() if a and a.lower() != 'nan']
+    areas_unicas = [
+    str(a).strip()
+    for a in df_circuitos[col_area_nome].dropna().unique().tolist()
+    if str(a).strip() and str(a).strip().lower() != 'nan']
+
     areas_disponiveis = ordenar_areas(areas_unicas)
 
     return {
