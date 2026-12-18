@@ -1,0 +1,9 @@
+streamlit=1.40.0
+pandas
+openpyxl
+geopandas
+pyogrio
+shapely
+folium
+streamlit-folium
+plotly
